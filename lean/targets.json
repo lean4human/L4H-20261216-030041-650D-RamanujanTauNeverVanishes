@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-030041-650D-RamanujanTauNeverVanishes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9934c21f8008260b405b968226feb92a99c55e8f94b73a0968576d921b5f1dc0",
+      "source": {
+        "revision": "b540747b508d8a7e44e00d72f1d3b504b2378534",
+        "path": "README.md",
+        "sha256": "6d35406852eaee57c8369c324c8bdc2cac3b8e0d6b543f0cb1bf4ecaff41ec60",
+        "authors": [
+          "D. H. Lehmer"
+        ],
+        "locator": "Duke Mathematical Journal 14(2), 1947, printed p. 429, equation (1) and the sentence immediately after the two identities in equation (2).",
+        "prior_credit": "D. H. Lehmer asked whether a zero exists and proved in Theorem 2 that a least positive zero, if it exists, is prime. Chris Smyth transcribed the original question in his survey. The Formal Conjectures authors supplied the reference formulation in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Define Ramanujan’s tau function by the identity of formal power series over the integers\n$$\\Delta(q)=q\\prod_{m=1}^{\\infty}(1-q^m)^{24}=\\sum_{n=1}^{\\infty}\\tau(n)q^n.$$\nDoes there exist a positive integer $n$ such that $\\tau(n)=0$? Prove or disprove the equivalent nonvanishing formulation of Lehmer’s conjecture.\n$$\\forall n\\in\\mathbb{Z}_{>0},\\quad \\tau(n)\\ne 0.$$\nA proof answers Lehmer’s question in the negative. A disproof answers it in the affirmative.",
+          "title": "Lehmer’s nonvanishing conjecture for Ramanujan’s tau function",
+          "value": "A proof rules out every positive index as a zero of the weight-twelve discriminant coefficients. A disproof establishes that at least one positive index is a zero."
+        },
+        "zh": {
+          "statement": "在整系数形式幂级数环中，用下式定义拉马努金陶函数。\n$$\\Delta(q)=q\\prod_{m=1}^{\\infty}(1-q^m)^{24}=\\sum_{n=1}^{\\infty}\\tau(n)q^n.$$\n是否存在正整数 $n$ 使 $\\tau(n)=0$？证明或否证莱默问题的等价非零表述。\n$$\\forall n\\in\\mathbb{Z}_{>0},\\quad \\tau(n)\\ne 0.$$\n证明非零命题即回答莱默的原问「不存在」。否证非零命题即回答「存在」。",
+          "title": "莱默关于拉马努金陶函数的非零猜想",
+          "value": "证明将排除权十二判别式傅里叶系数在任一正整数指标处等于零的可能。否证将确立至少有一个正整数指标使系数为零。"
+        }
+      }
+    }
+  }
 }
