@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9934c21f8008260b405b968226feb92a99c55e8f94b73a0968576d921b5f1dc0",
-      "source": {
-        "revision": "888c69f036bb545566a4deeb061bf04774d33315",
-        "path": "README.md",
-        "sha256": "74c0199456bbadcb6ca8425093205994968a81f76396e2237aed732b6b9a5fec",
-        "authors": [
-          "D. H. Lehmer"
-        ],
-        "locator": "Duke Mathematical Journal 14(2), 1947, printed p. 429, equation (1) and the sentence immediately after the two identities in equation (2).",
-        "prior_credit": "D. H. Lehmer asked whether a zero exists and proved in Theorem 2 that a least positive zero, if it exists, is prime. Chris Smyth transcribed the original question in his survey. The Formal Conjectures authors supplied the reference formulation in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Define Ramanujan’s tau function by the identity of formal power series over the integers\n$$\\Delta(q)=q\\prod_{m=1}^{\\infty}(1-q^m)^{24}=\\sum_{n=1}^{\\infty}\\tau(n)q^n.$$\nDoes there exist a positive integer $n$ such that $\\tau(n)=0$? Prove or disprove the equivalent nonvanishing formulation of Lehmer’s conjecture.\n$$\\forall n\\in\\mathbb{Z}_{>0},\\quad \\tau(n)\\ne 0.$$\nA proof answers Lehmer’s question in the negative. A disproof answers it in the affirmative.",
@@ -35,7 +23,43 @@
           "title": "莱默关于拉马努金陶函数的非零猜想",
           "value": "证明将排除权十二判别式傅里叶系数在任一正整数指标处等于零的可能。否证将确立至少有一个正整数指标使系数为零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "外因子 X 使第零次项等于零且第一个合法系数为一。负整数指标在自然数域外，任意大的正指标和正合数均在域内。",
+        "correspondence": {
+          "conclusion": "闭合命题逐项断言相应整数系数不等于零。证明该命题即确立正整数零点不存在，经典否证则确立存在正整数零点。",
+          "correspondence": "把原问中的正整数逐个对应到 Lean 中满足严格正性的自然数，并对原刊乘积做一次幂次移位，可逐项对应同一个整数系数和同一个零值谓词。",
+          "definitions": "式（1）的第 n 个系数原写在 n−1 次项上。把等式两边乘以变量，得到题稿的判别式与第 n 次项系数。Lean 使用整系数形式幂级数和按正整数编号的乘积。",
+          "hypotheses": "n 是正整数。量化自然数并要求 0 < n 精确实现此域。关于素性、大小或系数符号的性质均留在问题背景中。",
+          "reviewer": "site-review-llIspTPOo3uPt_CQ3A2NHFDCFMj5wLhBx3RZblqBSUQ",
+          "scope": "莱默定理 2、历史搜索候选、有限验证、密度估计、特定非零取值和普通素数属于背景。冻结目标直接量化所有正整数。",
+          "source_statement": "D. H. Lehmer 在 Duke Mathematical Journal 第 14 卷第 2 期印刷第 429 页式（2）之后问，是否有 n 大于零使陶函数等于零。题面保留这句问题，并把无零点方向登记为冻结命题。"
+        },
+        "dependencies": "Lean 定义依赖 Mathlib 的整数幂级数、按系数的拓扑及拓扑乘积。固定次数的系数由有限个因子决定。原问的两个答案方向按经典命题逻辑解释。",
+        "domains": "自变量是满足严格正性的自然数，值域是整数。乘积索引使用正自然数，形式变量所在环是整系数形式幂级数环。",
+        "evidence": {
+          "audit_sha256": "3fe1c59d487ae5885d4768f7d40834ae7c7f7aa8d5479d974bd3cf170b45e039",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2e249a129b8013a98adf7881b3ae313d511ad26ded89f4f22eec1e263a51a7c"
+        },
+        "nonvacuity": "低阶乘积直接给出一、负二十四、二百五十二三个系数。合法指标实际存在且没有上界，命题也会被任一正指标的零系数否证。",
+        "preparer": "site-publication-888c69f036bb545566a4deeb061bf04774d33315",
+        "reviewer": "site-review-llIspTPOo3uPt_CQ3A2NHFDCFMj5wLhBx3RZblqBSUQ",
+        "source_sha256": "74c0199456bbadcb6ca8425093205994968a81f76396e2237aed732b6b9a5fec",
+        "target_digest": "9934c21f8008260b405b968226feb92a99c55e8f94b73a0968576d921b5f1dc0"
+      },
+      "source": {
+        "authors": [
+          "D. H. Lehmer"
+        ],
+        "locator": "Duke Mathematical Journal 14(2), 1947, printed p. 429, equation (1) and the sentence immediately after the two identities in equation (2).",
+        "path": "README.md",
+        "prior_credit": "D. H. Lehmer asked whether a zero exists and proved in Theorem 2 that a least positive zero, if it exists, is prime. Chris Smyth transcribed the original question in his survey. The Formal Conjectures authors supplied the reference formulation in Lean.",
+        "revision": "888c69f036bb545566a4deeb061bf04774d33315",
+        "sha256": "74c0199456bbadcb6ca8425093205994968a81f76396e2237aed732b6b9a5fec"
+      },
+      "state": "ready",
+      "target_digest": "9934c21f8008260b405b968226feb92a99c55e8f94b73a0968576d921b5f1dc0"
     }
   }
 }
